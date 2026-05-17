@@ -1421,4 +1421,20 @@ footer {
     .device-showcase { padding: 2.5rem 5% !important; }
     .process-section { padding: 2.5rem 5% !important; }
     .final-cta { padding: 3rem 5% !important; }
+
+    /* Mobile Performance Background Optimizations */
+    .glow-orb {
+        animation: none !important;
+        filter: blur(80px) !important; /* Smaller blur is infinitely faster on mobile! */
+        mix-blend-mode: normal !important; /* Standard composition avoids layout recalculations */
+    }
+    .orb-1 { width: 80vw !important; height: 80vw !important; top: -10% !important; left: -20% !important; opacity: 0.2 !important; }
+    .orb-2 { width: 70vw !important; height: 70vw !important; top: 40% !important; right: -25% !important; opacity: 0.1 !important; }
+    .orb-3, .orb-4 { display: none !important; } /* Remove extra layers to save memory */
+    
+    .light-beam { display: none !important; } /* Hide sweeping light beams on mobile */
+    .grid-texture {
+        animation: none !important; /* Stop grid pulsing animation */
+        opacity: 0.65 !important;
+    }
 }

@@ -95,7 +95,12 @@ const ShowcaseCard = ({ src, index, rotation, radius, cardWidth, cardHeight, tot
     const angleRad = ((r + baseAngle) * Math.PI) / 180;
     const cos = Math.cos(angleRad);
     
-    // Dynamic blur: front is sharp (0px), back has cinematic blur (5px)
+    // Mobile Performance: Disable CPU-heavy blur shader, use fast brightness adjustment only!
+    if (isMobile) {
+      return `brightness(${0.65 + (cos + 1) * 0.175})`;
+    }
+    
+    // Dynamic blur for desktop (sharp in front, cinematic blur in back)
     const blurAmt = (1 - cos) * 2.5; 
     return `blur(${blurAmt}px) brightness(${0.5 + (cos + 1) * 0.25})`;
   });
@@ -111,14 +116,17 @@ const ShowcaseCard = ({ src, index, rotation, radius, cardWidth, cardHeight, tot
   // Unique floating animation offset per card so they bounce organicially at different rates
   const floatOffset = useRef(Math.random() * Math.PI * 2);
   const floatY = useTransform(rotation, (r) => {
-    // Combine orbit angle with floating speed to create dynamic organic bounce
-    const angleRad = ((r * 1.5 + baseAngle) * Math.PI) / 180 + floatOffset.current;
-    
-    // Stagger layout: Shift even cards slightly up, odd cards slightly down
     const staggerAmt = isMobile ? 22 : 45;
     const staggerY = index % 2 === 0 ? -staggerAmt : staggerAmt;
     
-    return Math.sin(angleRad * 2) * 10 + staggerY; // Float bounce + stagger offset
+    // Mobile Performance: Skip calculating sine-waves on every frame; use static vertical stagger.
+    if (isMobile) {
+      return staggerY;
+    }
+    
+    // Combine orbit angle with floating speed to create dynamic organic bounce for desktop
+    const angleRad = ((r * 1.5 + baseAngle) * Math.PI) / 180 + floatOffset.current;
+    return Math.sin(angleRad * 2) * 10 + staggerY; 
   });
 
   return (
@@ -137,6 +145,7 @@ const ShowcaseCard = ({ src, index, rotation, radius, cardWidth, cardHeight, tot
         left: `calc(50% - ${cardWidth / 2}px)`,
         top: `calc(50% - ${cardHeight / 2}px)`,
         transformStyle: "preserve-3d",
+        willChange: "transform, opacity", // Hardware GPU layer promotion
       }}
     >
       {/* Premium Glassmorphism Container with static subtle sheen reflection */}
@@ -255,12 +264,14 @@ const RotatingShowcase = () => {
         }}
       />
 
-      {/* Floating Sparkles Particles in the showcase volume */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none z-1">
-        {Array.from({ length: 15 }).map((_, i) => (
-          <FloatingParticle key={i} index={i} />
-        ))}
-      </div>
+      {/* Floating Sparkles Particles: Disabled completely on mobile to save CPU/GPU cycles! */}
+      {!isMobile && (
+        <div className="absolute inset-0 overflow-hidden pointer-events-none z-1">
+          {Array.from({ length: 15 }).map((_, i) => (
+            <FloatingParticle key={i} index={i} />
+          ))}
+        </div>
+      )}
 
       {/* 3D Ring/Cylinder containing the orbiting cards */}
       <motion.div
