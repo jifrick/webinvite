@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="stylesheet" href="styles.css">
     <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     
     <!-- Babel standalone for JSX compilation in browser -->
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
@@ -72,35 +72,26 @@
                 <div class="light-beam beam-2"></div>
             </div>
             
-            <!-- Futuristic UI Fragments & Floating Labels -->
-            <div class="hero-floating-ui">
-                <!-- Left Details -->
-                <div class="float-item glass-label label-1" data-speed="0.04">
-                    <span class="mac-dot g"></span> Luxury Experience
-                </div>
-                <div class="float-item glass-label label-2" data-speed="-0.03">
-                    <span class="mac-dot y"></span> Modern UI
-                </div>
-                <div class="float-item glass-panel feature-panel" data-speed="0.06">
-                    <div class="panel-row"><span>Custom Website</span></div>
-                    <div class="panel-row"><span>Mobile Optimized</span></div>
-                    <div class="panel-row"><span>Interactive Design</span></div>
-                </div>
-
-                <!-- Right Depth Details -->
-                <div class="float-item neon-line" data-speed="-0.03"></div>
-            </div>
-
-            <!-- Balanced Grid Layout -->
+            <!-- Balanced Grid Layout with 1.15fr 0.85fr Split -->
             <div class="hero-grid">
-                <!-- Left: Text Content -->
+                <!-- Left: Text Content Area -->
                 <div class="hero-content">
-                    <h1 class="cinematic-text reveal-text">Websites That Make<br>Brands Unforgettable</h1>
-                    <p class="subtext fade-in-up">Custom websites for weddings, brands, businesses, events, and creators.</p>
-                    <div class="hero-actions fade-in-up delay-1">
-                        <a href="#gallery" class="btn-primary glass-btn">
-                            <span>Explore Experiences</span>
-                            <div class="btn-glow"></div>
+                    <!-- Premium agency badge -->
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-white/5 bg-white/[0.02] backdrop-blur-md mb-8 animate-fade-in" style="width: fit-content; display: flex;">
+                        <span class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Luxury Tech Web Agency</span>
+                    </div>
+                    
+                    <h1 class="cinematic-text reveal-text">Websites That<br>Elevate Brands.</h1>
+                    <p class="subtext fade-in-up delay-1">
+                        We architect premium interactive web experiences, high-performance 3D showcases, and bespoke design systems for elite digital brands worldwide.
+                    </p>
+                    <div class="hero-actions fade-in-up delay-2" style="display: flex; gap: 1rem; margin-top: 2rem;">
+                        <a href="#contact" class="btn-primary large-btn magnetic-btn">
+                            Get Started
+                        </a>
+                        <a href="#gallery" class="btn-primary glass-btn large-btn magnetic-btn">
+                            Explore Work
                         </a>
                     </div>
                 </div>
