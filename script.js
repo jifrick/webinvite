@@ -359,6 +359,39 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // --- Parallax Typography Effect ---
+    if (document.querySelector('.parallax-text-section')) {
+        gsap.fromTo('.parallax-line.line-1', 
+            { x: 150 },
+            {
+                scrollTrigger: {
+                    trigger: '.parallax-text-section',
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: 1
+                },
+                x: -150,
+                force3D: true,
+                ease: "none"
+            }
+        );
+        
+        gsap.fromTo('.parallax-line.line-2', 
+            { x: -150 },
+            {
+                scrollTrigger: {
+                    trigger: '.parallax-text-section',
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: 1
+                },
+                x: 150,
+                force3D: true,
+                ease: "none"
+            }
+        );
+    }
+
     // --- Hero Mobile Scroll Parallax ---
     mm.add("(max-width: 767px)", () => {
         if (document.getElementById('preview-1') && document.getElementById('preview-2')) {
