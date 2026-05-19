@@ -899,13 +899,12 @@ h1, h2, h3, h4, .cinematic-text, .massive-text {
     transform-style: preserve-3d;
 }
 
-/* Macbook Styling */
-.macbook {
-    width: 720px;
-    height: 460px;
-    border-radius: 20px 20px 0 0;
-    border: 14px solid #111;
-    border-bottom: 24px solid #111;
+/* iPad Styling */
+.ipad {
+    width: 660px;
+    height: 480px;
+    border-radius: 28px;
+    border: 18px solid #111;
     position: relative;
 }
 
@@ -1010,7 +1009,7 @@ h1, h2, h3, h4, .cinematic-text, .massive-text {
 }
 
 /* Floating Animation */
-.macbook { animation: deviceFloat 8s ease-in-out infinite; }
+.ipad { animation: deviceFloat 8s ease-in-out infinite; }
 .iphone { animation: deviceFloat 8s ease-in-out infinite 1s; }
 
 @keyframes deviceFloat {
@@ -1411,17 +1410,17 @@ footer {
         align-items: center;
         margin: 2rem auto !important;
     }
-    .macbook { 
+    .ipad { 
         width: 85vw !important; 
-        height: 55vw !important; 
+        height: 60vw !important; 
         max-width: 450px;
-        max-height: 290px;
+        max-height: 320px;
         position: absolute !important;
         left: 50% !important;
         top: 45% !important;
         transform: translate(-50%, -50%) !important;
-        border-width: 6px !important; 
-        border-bottom-width: 14px !important; 
+        border: 8px solid #111 !important; 
+        border-radius: 16px !important;
         z-index: 1;
     }
     .iphone { 

@@ -317,7 +317,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ease: "none"
         });
 
-        gsap.to('.macbook', {
+        gsap.to('.ipad', {
             scrollTrigger: {
                 trigger: '.device-showcase',
                 start: 'top bottom',
