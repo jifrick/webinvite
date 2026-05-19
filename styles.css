@@ -122,6 +122,17 @@ h1, h2, h3, h4, .cinematic-text, .massive-text {
     color: transparent;
 }
 
+.text-highlight {
+    background: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    position: relative;
+    display: inline-block;
+    filter: drop-shadow(0 0 15px rgba(37, 99, 235, 0.4));
+}
+
 /* Ambient Background Glows */
 .ambient-glow {
     position: fixed;
