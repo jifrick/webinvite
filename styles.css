@@ -987,13 +987,11 @@ h1, h2, h3, h4, .cinematic-text, .massive-text {
 
 .screen-scroll img {
     width: 100%;
-    height: 100%;
+    height: auto;
     display: block;
     position: absolute;
     top: 0;
     left: 0;
-    object-fit: cover;
-    object-position: top;
 }
 
 .screen-scroll video {
@@ -1441,12 +1439,19 @@ footer {
         margin: 0 !important;
     }
 
-    .screen-scroll img, .screen-scroll video {
+    .screen-scroll video {
         width: 100% !important;
         height: 100% !important;
         object-fit: cover !important;
         position: relative !important;
-        animation: none !important; /* Stop auto scroll on mobile for better clarity */
+    }
+
+    .screen-scroll img {
+        width: 100% !important;
+        height: auto !important;
+        position: absolute !important;
+        top: 0;
+        left: 0;
     }
 
     .comparison-image { padding: 1rem; }

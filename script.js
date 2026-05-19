@@ -342,20 +342,32 @@ document.addEventListener('DOMContentLoaded', () => {
             ease: "none"
         });
 
-        // --- Inner Website Scroll (Sync with Page Scroll) ---
+        // --- Inner Website Auto Scroll (Continuous Loop) ---
         const innerScreens = document.querySelectorAll('.screen-scroll img');
         innerScreens.forEach(img => {
-            gsap.to(img, {
-                scrollTrigger: {
-                    trigger: '.device-showcase',
-                    start: 'top bottom',
-                    end: 'bottom top',
-                    scrub: true
-                },
-                objectPosition: '50% 100%', // Scrolls the view inside the image
-                force3D: true,
-                ease: "none"
-            });
+            const startAutoScroll = () => {
+                const containerHeight = img.parentElement.clientHeight;
+                const imgHeight = img.offsetHeight;
+                const scrollDistance = imgHeight - containerHeight;
+                
+                if (scrollDistance > 0) {
+                    gsap.to(img, {
+                        y: -scrollDistance,
+                        duration: scrollDistance / 40, // ~40px per second scroll speed
+                        ease: "none",
+                        repeat: -1,
+                        yoyo: true,
+                        force3D: true
+                    });
+                }
+            };
+            
+            if (img.complete) {
+                // Small delay to ensure rendering dimensions are correct
+                setTimeout(startAutoScroll, 100);
+            } else {
+                img.addEventListener('load', () => setTimeout(startAutoScroll, 100));
+            }
         });
     }
 
