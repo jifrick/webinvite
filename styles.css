@@ -987,13 +987,13 @@ h1, h2, h3, h4, .cinematic-text, .massive-text {
 
 .screen-scroll img {
     width: 100%;
-    min-height: 100.1%; /* Ensure it's slightly taller to allow scrolling if needed */
-    height: auto;
+    height: 100%;
     display: block;
     position: absolute;
     top: 0;
     left: 0;
     object-fit: cover;
+    object-position: top;
 }
 
 .screen-scroll video {
