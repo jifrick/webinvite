@@ -1,2 +1,2 @@
 # webinvite.in
-A premium futuristic website showcase for brands, weddings, businesses, and creators. Built with modern UI, smooth animations, and immersive luxury design.
+A premium digital experience showcase for brands, weddings, businesses, and creators. Built with modern UI, smooth animations, and immersive luxury design.
